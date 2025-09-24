@@ -1,0 +1,482 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Multiplex Franjas',
+    repo: 'https://github.com/20essentials/project-1129',
+    localImage: '/assets/project-1129.avif',
+    id: '001'
+  },
+  {
+    title: 'Ball and Light',
+    repo: 'https://github.com/20essentials/project-1130',
+    localImage: '/assets/project-1130.avif',
+    id: '002'
+  },
+  {
+    title: 'Coat Ring',
+    repo: 'https://github.com/20essentials/project-1131',
+    localImage: '/assets/project-1131.avif',
+    id: '003'
+  },
+  {
+    title: 'ClearcoatWicker',
+    repo: 'https://github.com/20essentials/project-1135',
+    localImage: '/assets/project-1135.avif',
+    id: '004'
+  },
+  {
+    title: 'Cube',
+    repo: 'https://github.com/20essentials/project-1136',
+    localImage: '/assets/project-1136.avif',
+    id: '005'
+  },
+  {
+    title: 'DamagedHelmet',
+    repo: 'https://github.com/20essentials/project-1137',
+    localImage: '/assets/project-1137.avif',
+    id: '006'
+  },
+  {
+    title: 'Dragon Attenuation',
+    repo: 'https://github.com/20essentials/project-1167',
+    localImage: '/assets/project-1167.avif',
+    id: '007'
+  },
+  {
+    title: 'GlamVelvetSofa',
+    repo: 'https://github.com/20essentials/project-1227',
+    localImage: '/assets/project-1227.avif',
+    id: '008'
+  },
+  {
+    title: 'Iridescence Lamp',
+    repo: 'https://github.com/20essentials/project-1232',
+    localImage: '/assets/project-1232.avif',
+    id: '009'
+  },
+  {
+    title: 'Lantern',
+    repo: 'https://github.com/20essentials/project-1233',
+    localImage: '/assets/project-1233.avif',
+    id: '010'
+  },
+  {
+    title: 'Mosquito In Amber',
+    repo: 'https://github.com/20essentials/project-1234',
+    localImage: '/assets/project-1234.avif',
+    id: '011'
+  },
+  {
+    title: 'SciFi Helmet',
+    repo: 'https://github.com/20essentials/project-1235',
+    localImage: '/assets/project-1235.avif',
+    id: '012'
+  },
+  {
+    title: 'Sheen Damask',
+    repo: 'https://github.com/20essentials/project-1236',
+    localImage: '/assets/project-1236.avif',
+    id: '013'
+  },
+  {
+    title: 'Sheen HighHeel',
+    repo: 'https://github.com/20essentials/project-1237',
+    localImage: '/assets/project-1237.avif',
+    id: '014'
+  },
+  {
+    title: 'SpecGloss Vs MetalRough',
+    repo: 'https://github.com/20essentials/project-1238',
+    localImage: '/assets/project-1238.avif',
+    id: '015'
+  },
+  {
+    title: 'Sponza',
+    repo: 'https://github.com/20essentials/project-1239',
+    localImage: '/assets/project-1239.avif',
+    id: '016'
+  },
+  {
+    title: 'StainedGlassLamp',
+    repo: 'https://github.com/20essentials/project-1240',
+    localImage: '/assets/project-1240.avif',
+    id: '017'
+  },
+  {
+    title: 'Toy Car',
+    repo: 'https://github.com/20essentials/project-1241',
+    localImage: '/assets/project-1241.avif',
+    id: '018'
+  },
+  {
+    title: 'WaterBottle',
+    repo: 'https://github.com/20essentials/project-1242',
+    localImage: '/assets/project-1242.avif',
+    id: '019'
+  },
+  {
+    title: 'VC',
+    repo: 'https://github.com/20essentials/project-1243',
+    localImage: '/assets/project-1243.avif',
+    id: '020'
+  }
+];
+
+const newArrayOfCards = Array.from({ length: 50 }, (_, i) => {
+  return arrayCards[i % arrayCards.length];
+});
+---
+
+<section class='am-container-cards'>
+  <header>
+    <h1>
+      <span>Hello!</span>
+      <span>Just Scroll</span>
+    </h1>
+  </header>
+  <main>
+    <ul>
+      {
+        newArrayOfCards.map(({ id, localImage, repo, title }, i) => (
+          <a href={repo}>
+            <li style={{ '--index': i + 1 }}>
+              <div class='wrap'>
+                <div class='translate'>
+                  <div class='flip'>
+                    <div class='flop'>
+                      <img src={baseUrl(localImage)} alt={title} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </a>
+        ))
+      }
+    </ul>
+    <section>
+      <h2>fin.</h2>
+    </section>
+  </main>
+  <footer>ʕ´•ᴥ•`ʔ Dominic &copy; 9999</footer>
+</section>
+
+<style>
+  .am-container-cards {
+    min-height: 100vh;
+    position: relative;
+  }
+
+  @font-face {
+    font-family: 'EB Garamond';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url(/assets/ebgaramond.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    --accent: hsl(35 90% 50%);
+    --card-size: clamp(14.32vmax, 25vmin + 1.04vmax, 31.25vmax);
+  }
+
+  .am-container-cards {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    font-family: 'SF Pro Text', 'SF Pro Icons', 'AOS Icons', 'Helvetica Neue',
+      Helvetica, Arial, sans-serif, system-ui;
+  }
+
+  .am-container-cards::before {
+    --line: color-mix(in lch, canvasText 25%, transparent);
+    content: '';
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    --size: 3.91vmax;
+    background:
+      linear-gradient(
+          90deg,
+          var(--line) 0.07vmax,
+          transparent 0.07vmax var(--size)
+        )
+        0 -5vmin / var(--size) var(--size),
+      linear-gradient(var(--line) 0.07vmax, transparent 0.07vmax var(--size)) 0 -5vmin /
+        var(--size) var(--size);
+    mask: linear-gradient(-15deg, transparent 60%, white);
+    top: 0;
+    z-index: -1;
+  }
+
+  h1 {
+    display: grid;
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 5vmax;
+    text-align: center;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 4vmax;
+    text-align: center;
+    line-height: 0.9;
+    text-wrap: balance;
+    margin-bottom: 0.4vmax;
+  }
+
+  h1 span:first-of-type {
+    font-variant: small-caps;
+    font-size: 2vmax;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  header {
+    min-height: 80vh;
+    display: grid;
+    place-items: center;
+  }
+
+  section {
+    min-height: 80vh;
+    display: grid;
+    place-items: center;
+  }
+
+  footer {
+    padding: 2.5vmax;
+    font-size: 1.3vmax;
+  }
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    gap: 1.2vmax;
+  }
+
+  li {
+    width: var(--card-size);
+    aspect-ratio: 3 / 1;
+    outline: 0.1vmax dashed transparent;
+    max-height: 50vh;
+  }
+
+  [data-guides='true'] li {
+    outline: 0.1vmax dashed var(--accent);
+  }
+
+  .wrap {
+    pointer-events: none;
+    width: var(--card-size);
+    max-height: 40vh;
+  }
+
+  .wrap :where(.translate, .flip, .flop, img) {
+    height: 100%;
+    width: 100%;
+    max-height: 40vh;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  img {
+    object-fit: cover;
+    width: var(--card-size);
+    aspect-ratio: 3 / 4;
+    border-radius: 0.78vmax;
+    translate: 0 0;
+    transform-style: preserve-3d;
+    height: 100%;
+  }
+
+  .flip {
+    transform-origin: 50% 100%;
+  }
+
+  .flop {
+    transform-origin: 50% 0%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .wrap {
+      perspective: max(100vmax, 1200px);
+      transform-style: preserve-3d;
+      position: fixed;
+      top: 50%;
+      translate: 0 -50%;
+    }
+    li {
+      view-timeline-name: --item;
+      animation: z both linear;
+      animation-timeline: view();
+      animation-range: contain;
+      z-index: calc(50 - var(--index));
+    }
+
+    ul {
+      gap: 0;
+    }
+
+    .translate {
+      animation: translate both linear;
+      animation-timeline: --item;
+    }
+
+    .flip {
+      animation: flip both linear;
+      animation-timeline: --item;
+    }
+
+    .flop {
+      animation: flop both linear;
+      animation-timeline: --item;
+    }
+
+    img {
+      filter: saturate(calc(var(--flipped) - var(--flopped)));
+      transition: filter 0.2s;
+    }
+
+    .translate,
+    .flip,
+    .flop {
+      animation-range: contain;
+    }
+
+    @keyframes flip {
+      0%,
+      45% {
+        rotate: x -90deg;
+      }
+      49%,
+      100% {
+        rotate: x 0deg;
+      }
+    }
+
+    @keyframes flop {
+      0%,
+      51% {
+        rotate: x 0deg;
+      }
+      55%,
+      100% {
+        rotate: x 90deg;
+      }
+    }
+
+    @keyframes translate {
+      0% {
+        translate: 0 50vh;
+      }
+      100% {
+        translate: 0 -50vh;
+      }
+    }
+
+    /* Custom property version...	*/
+    @property --flipped {
+      initial-value: 0;
+      inherits: true;
+      syntax: '<number>';
+    }
+
+    @property --flopped {
+      initial-value: 0;
+      inherits: true;
+      syntax: '<number>';
+    }
+
+    li {
+      animation:
+        z both linear,
+        flip-it both steps(1, end),
+        flop-it both steps(1, end);
+      animation-timeline: view();
+      animation-range:
+        contain,
+        contain 0% contain 45%,
+        contain 0% contain 55%;
+    }
+
+    @keyframes z {
+      50% {
+        z-index: 200;
+      }
+    }
+
+    @keyframes flip-it {
+      100% {
+        --flipped: 1;
+      }
+    }
+    @keyframes flop-it {
+      100% {
+        --flopped: 1;
+      }
+    }
+
+    .flip {
+      transition: rotate 0.2s;
+      animation: none;
+      rotate: x calc((1 - var(--flipped)) * -90deg);
+    }
+
+    .flop {
+      transition: rotate 0.2s;
+      animation: none;
+      rotate: x calc(var(--flopped) * 90deg);
+    }
+
+    header {
+      view-timeline-name: --header;
+    }
+
+    h1 {
+      animation: float both linear;
+      animation-timeline: --header;
+      animation-range: exit;
+    }
+
+    @keyframes float {
+      50%,
+      100% {
+        translate: 0 -4lh;
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  import { Pane } from 'tweakpane';
+
+  const CONFIG = {
+    guides: false
+  };
+
+  const CTRL = new Pane({ title: 'Configuration', expanded: false });
+  CTRL.addBinding(CONFIG, 'guides', { label: 'Show Guides' });
+
+  const UPDATE = () => {
+    document.documentElement.dataset.guides = `${CONFIG.guides}`;
+  };
+
+  CTRL.on('change', UPDATE);
+
+  UPDATE();
+</script>

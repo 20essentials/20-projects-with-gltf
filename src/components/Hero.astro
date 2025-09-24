@@ -1,0 +1,342 @@
+---
+import { baseUrl } from '@/utils/functions';
+const logo = baseUrl('/assets/gltf.png');
+---
+
+<aside class='am-hero'>
+  <svg
+    xmlns='http://www.w3.org/2000/svg'
+    preserveAspectRatio='none'
+    width='100'
+    height='100'
+    class='js-svg'
+  >
+    <mask id='text'>
+      <text
+        x='50%'
+        y='50%'
+        fill='#fff'
+        dominant-baseline='middle'
+        text-anchor='middle'>20 Projects With GLTF</text
+      >
+    </mask>
+
+    <filter id='gooey'>
+      <feGaussianBlur in='SourceGraphic' stdDeviation='30'></feGaussianBlur>
+
+      <feColorMatrix
+        type='matrix'
+        values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7'
+        result='goo'></feColorMatrix>
+    </filter>
+
+    <text
+      class='text'
+      x='50%'
+      y='50%'
+      fill='#fff'
+      dominant-baseline='middle'
+      text-anchor='middle'>20 Projects With GLTF</text
+    >
+
+    <g filter='url(#gooey)' mask='url(#text)' class='js-wrapper'></g>
+
+    <text
+      class='overlay'
+      x='50%'
+      y='50%'
+      fill='#fff'
+      dominant-baseline='middle'
+      text-anchor='middle'>20 Projects With GLTF</text
+    >
+  </svg>
+
+  <div class='cursor js-cursor'></div>
+
+  <img src={logo} alt='Logo' class="am-img" />
+</aside>
+
+<style>
+  .am-img {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) rotate(8deg);
+    bottom: 5vmax;
+    width: 8vmax;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .am-hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+
+    text {
+      font-size: 6.5vmax;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      line-height: 0.9;
+
+      @media (width <= 1111px) and (orientation: portrait) {
+        font-size: 4vmax;
+      }
+    }
+
+    .text {
+      fill: #0f0710;
+      stroke: #270a3f;
+      stroke-width: 0.1vmax;
+    }
+
+    .overlay {
+      fill: #0f0710;
+      mix-blend-mode: overlay;
+    }
+  }
+
+  .cursor {
+    position: fixed;
+    top: -0.5vw;
+    left: -0.5vw;
+    z-index: 2;
+    width: 1vw;
+    height: 1vw;
+    background: #bbb;
+    border-radius: 50%;
+    mix-blend-mode: color-dodge;
+    transform: translate3d(var(--x), var(--y), 0);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const svg = document.querySelector<SVGSVGElement>('.js-svg')!;
+  const wrapper = document.querySelector<SVGElement>('.js-wrapper')!;
+  const cursor = document.querySelector<HTMLElement>('.js-cursor')!;
+  const grain = document.querySelector<SVGElement>('.js-grain')!;
+
+  interface Mouse {
+    x: number;
+    y: number;
+    smoothX: number;
+    smoothY: number;
+    vx: number;
+    vy: number;
+    smoothVx: number;
+    smoothVy: number;
+    diff: number;
+  }
+
+  const mouse: Mouse = {
+    x: 0,
+    y: 0,
+    smoothX: 0,
+    smoothY: 0,
+    vx: 0,
+    vy: 0,
+    smoothVx: 0,
+    smoothVy: 0,
+    diff: 0
+  };
+
+  interface Head {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+  }
+
+  const head: Head = {
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0
+  };
+
+  interface Viewport {
+    width: number;
+    height: number;
+  }
+
+  const viewport: Viewport = {
+    width: window.innerWidth,
+    height: window.innerHeight
+  };
+
+  const particles: Particle[] = [];
+  let particleCnt = 0;
+
+  // Mouse move
+  function onMouseMove(e: MouseEvent) {
+    mouse.vx += mouse.x - e.pageX;
+    mouse.vy += mouse.y - e.pageY;
+
+    mouse.x = e.pageX;
+    mouse.y = e.pageY;
+  }
+  window.addEventListener('mousemove', onMouseMove);
+
+  // Resize
+  function onResize() {
+    viewport.width = window.innerWidth;
+    viewport.height = window.innerHeight;
+
+    svg.style.width = viewport.width + 'px';
+    svg.style.height = viewport.height + 'px';
+  }
+  window.addEventListener('resize', onResize);
+  onResize();
+
+  // Emitter
+  function emitParticle() {
+    let x = 0;
+    let y = 0;
+    let vx = 0;
+    let vy = 0;
+    let size = 0;
+
+    if (mouse.diff > 0.01) {
+      x = mouse.smoothX;
+      y = mouse.smoothY;
+      vx = mouse.smoothVx * -0.25;
+      vy = mouse.smoothVy * -0.25;
+      size = mouse.diff * 0.25;
+    } else {
+      x = head.x;
+      y = head.y;
+      vx = head.vx * 2;
+      vy = head.vy * 2;
+      size = Math.hypot(head.vx, head.vy) * 3;
+    }
+
+    const particle = new Particle(x, y, vx, vy, size);
+    particleCnt += 5;
+
+    particles.push(particle);
+    wrapper.prepend(particle.el);
+  }
+
+  // Render loop (GSAP Ticker)
+  function render(time: number) {
+    // Smooth mouse
+    mouse.smoothX += (mouse.x - mouse.smoothX) * 0.1;
+    mouse.smoothY += (mouse.y - mouse.smoothY) * 0.1;
+
+    mouse.smoothVx += (mouse.vx - mouse.smoothVx) * 0.1;
+    mouse.smoothVy += (mouse.vy - mouse.smoothVy) * 0.1;
+
+    mouse.vx *= 0.85;
+    mouse.vy *= 0.85;
+
+    mouse.diff = Math.hypot(mouse.x - mouse.smoothX, mouse.y - mouse.smoothY);
+
+    emitParticle();
+
+    // Cursor
+    cursor.style.setProperty('--x', mouse.smoothX + 'px');
+    cursor.style.setProperty('--y', mouse.smoothY + 'px');
+
+    // Move head
+    const headX =
+      viewport.width * 0.5 + viewport.width * 0.375 * Math.cos(time * 0.0006);
+    const headY =
+      viewport.height * 0.5 + viewport.width * 0.05 * Math.cos(time * 0.0011);
+
+    head.vx = head.x - headX;
+    head.vy = head.y - headY;
+
+    head.x = headX;
+    head.y = headY;
+
+    // Render particles
+    particles.forEach(particle => {
+      particle.render(time);
+    });
+  }
+
+  window.addEventListener('load', () => {
+    gsap.ticker.add(time => {
+      render(time * 1000); // GSAP da tiempo en segundos → pasamos a ms
+    });
+  });
+
+  /**
+   * Particle Class
+   */
+  class Particle {
+    size: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    seed: number;
+    freq: number;
+    amplitude: number;
+    color: string;
+    el: SVGCircleElement;
+
+    constructor(x: number, y: number, vx: number, vy: number, size: number) {
+      this.size = size;
+      this.x = x;
+      this.y = y;
+      this.vx = vx;
+      this.vy = vy;
+      this.seed = Math.random() * 1000;
+      this.freq = (0.5 + Math.random() * 1) * 0.01;
+      this.amplitude = (1 - Math.random() * 2) * 0.5;
+
+      const hue = particleCnt % 360;
+      const saturation = 100;
+      const lightness = 50;
+
+      this.color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+
+      this.el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      this.el.setAttribute('cx', this.x.toString());
+      this.el.setAttribute('cy', this.y.toString());
+      this.el.setAttribute('r', this.size.toString());
+      this.el.setAttribute('fill', this.color);
+    }
+
+    // Kill
+    kill() {
+      const index = particles.indexOf(this);
+      if (index > -1) {
+        particles.splice(index, 1);
+      }
+      this.el.remove();
+    }
+
+    // Render
+    render(time: number) {
+      this.x +=
+        Math.cos((time + this.seed) * this.freq) * this.amplitude + this.vx;
+      this.y +=
+        Math.sin((time + this.seed) * this.freq) * this.amplitude + this.vy;
+
+      this.vx *= 0.95;
+      this.vy *= 0.95;
+
+      this.size += Math.hypot(this.vx, this.vy);
+      this.size *= 0.85;
+
+      this.el.setAttribute('cx', this.x.toString());
+      this.el.setAttribute('cy', this.y.toString());
+      this.el.setAttribute('r', this.size.toString());
+
+      if (this.size < 1) {
+        this.kill();
+      }
+    }
+  }
+</script>
